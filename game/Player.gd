@@ -10,6 +10,7 @@ const JUMP_FORCE = 220
 
 var motion = Vector2.ZERO
 var is_paused = false
+var has_potion_modulate = null
 
 onready var sprite = $Sprite
 onready var animationPlayer = $AnimationPlayer
@@ -26,6 +27,11 @@ func _physics_process(delta):
 		
 	if Input.is_action_just_pressed("player_reset"):
 		get_tree().reload_current_scene()
+		
+	if Input.is_action_just_pressed("player_use_item") && has_potion_modulate is Color:
+		collect_gem(has_potion_modulate)
+		has_potion_modulate = null
+		update_items()
 	
 	var x_input = Input.get_action_strength("ui_right") - Input.get_action_strength("ui_left")
 	var run = Input.is_action_pressed("player_run")
@@ -74,7 +80,7 @@ const PASS_THROUGH_GREEN = 11
 const PASS_THROUGH_BLUE = 7
 
 func collect_gem(modulate):
-	set_modulate(modulate)
+	$Sprite.set_modulate(modulate)
 	var pitch_change = modulate.r * 0.1 + modulate.g * 0.2 + modulate.b * 0.3
 	sfxGem.set_pitch_scale(0.8 + pitch_change)
 	sfxGem.play()
@@ -86,5 +92,20 @@ func collect_gem(modulate):
 	elif modulate == Color(0,0,1):
 		set_collision_layer(PASS_THROUGH_BLUE)
 
+func try_collect_potion(modulate) -> bool:
+	if has_potion_modulate is Color:
+		return false
+	has_potion_modulate = modulate
+	update_items()
+	return true
+
 func collect_key():
 	sfxKey.play()
+
+func update_items():
+	if has_potion_modulate is Color:
+		$Camera2D/Sprite.set_modulate(has_potion_modulate)
+		$Camera2D/Sprite.visible = true
+	else:
+		$Camera2D/Sprite.visible = false
+		pass

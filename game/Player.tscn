@@ -1,4 +1,4 @@
-[gd_scene load_steps=12 format=2]
+[gd_scene load_steps=13 format=2]
 
 [ext_resource path="res://images/player.png" type="Texture" id=1]
 [ext_resource path="res://Player.gd" type="Script" id=2]
@@ -6,6 +6,7 @@
 [ext_resource path="res://sfx/run.wav" type="AudioStream" id=4]
 [ext_resource path="res://sfx/jump.wav" type="AudioStream" id=5]
 [ext_resource path="res://sfx/key.wav" type="AudioStream" id=6]
+[ext_resource path="res://images/tileset.png" type="Texture" id=7]
 
 [sub_resource type="RectangleShape2D" id=1]
 extents = Vector2( 4, 5 )
@@ -95,6 +96,15 @@ anims/Stand = SubResource( 5 )
 [node name="Camera2D" type="Camera2D" parent="."]
 current = true
 
+[node name="Sprite" type="Sprite" parent="Camera2D"]
+visible = false
+position = Vector2( -150, -80 )
+z_index = 5
+texture = ExtResource( 7 )
+hframes = 48
+vframes = 22
+frame = 658
+
 [node name="SfxJump" type="AudioStreamPlayer" parent="."]
 stream = ExtResource( 5 )
 bus = "SFX"
@@ -110,3 +120,9 @@ bus = "SFX"
 [node name="SfxKey" type="AudioStreamPlayer" parent="."]
 stream = ExtResource( 6 )
 bus = "SFX"
+
+[node name="Container" type="Control" parent="."]
+margin_left = -160.0
+margin_top = -90.0
+margin_right = 160.0
+margin_bottom = 90.0
