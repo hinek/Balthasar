@@ -1,0 +1,109 @@
+[gd_scene load_steps=7 format=2]
+
+[ext_resource path="res://Player.tscn" type="PackedScene" id=1]
+[ext_resource path="res://Exit.tscn" type="PackedScene" id=2]
+[ext_resource path="res://ColorGem.tscn" type="PackedScene" id=3]
+[ext_resource path="res://tileset.tres" type="TileSet" id=4]
+[ext_resource path="res://Key.tscn" type="PackedScene" id=5]
+[ext_resource path="res://Entry.tscn" type="PackedScene" id=6]
+
+[node name="LevelJonathan6" type="Node2D"]
+
+[node name="Player" parent="." instance=ExtResource( 1 )]
+position = Vector2( -88, -208 )
+
+[node name="Exit" parent="." instance=ExtResource( 2 )]
+position = Vector2( -184, 184 )
+next_scene = "res://levels/LevelJonathan7.tscn"
+door_open = false
+
+[node name="Gems" type="Node2D" parent="."]
+
+[node name="RedGem" parent="Gems" instance=ExtResource( 3 )]
+modulate = Color( 1, 0, 0, 1 )
+position = Vector2( -136, -120 )
+
+[node name="GreenGem" parent="Gems" instance=ExtResource( 3 )]
+position = Vector2( -56, 184 )
+
+[node name="BlueGem" parent="Gems" instance=ExtResource( 3 )]
+modulate = Color( 0, 0, 1, 1 )
+position = Vector2( 8, 40 )
+
+[node name="Background" type="TileMap" parent="."]
+modulate = Color( 0.498039, 0.498039, 0.498039, 1 )
+z_index = -1
+tile_set = ExtResource( 4 )
+cell_size = Vector2( 16, 16 )
+collision_layer = 0
+collision_mask = 0
+format = 1
+__meta__ = {
+"_editor_description_": ""
+}
+
+[node name="Entry" parent="Background" instance=ExtResource( 6 )]
+position = Vector2( -88, -216 )
+
+[node name="Foreground" type="TileMap" parent="."]
+z_index = 1
+tile_set = ExtResource( 4 )
+cell_size = Vector2( 16, 16 )
+format = 1
+tile_data = PoolIntArray( -393226, 8, 65537, -393225, 8, 65537, -393224, 8, 65537, -393223, 8, 65537, -393222, 8, 65537, -393221, 8, 65537, -393220, 8, 65537, -393219, 8, 65537, -393218, 8, 65537, -327679, 8, 65537, -327678, 8, 65537, -327677, 8, 65537, -196602, 8, 65537, -196601, 8, 65537, -196600, 8, 65537, -65535, 8, 65537, -65534, 8, 65537, -65533, 8, 65537, 65542, 8, 65537, 65543, 8, 65537, 65544, 8, 65537, 262130, 8, 65537, 262131, 8, 65537, 262132, 8, 65537, 262135, 8, 65537, 262136, 8, 65537, 262137, 8, 65537, 262140, 8, 65537, 262141, 8, 65537, 262142, 8, 65537, 196608, 8, 65537, 196610, 8, 65537, 196611, 8, 65537, 327686, 8, 65537, 327687, 8, 65537, 327688, 8, 65537, 458753, 8, 65537, 458754, 8, 65537, 458755, 8, 65537, 589830, 8, 65537, 589831, 8, 65537, 589832, 8, 65537, 851953, 8, 65537, 851954, 8, 65537, 851955, 8, 65537, 851956, 8, 65537, 851957, 8, 65537, 851958, 8, 65537, 851959, 8, 65537, 851960, 8, 65537, 851961, 8, 65537, 851962, 8, 65537, 851963, 8, 65537, 851964, 8, 65537, 851965, 8, 65537, 851966, 8, 65537, 851967, 8, 65537, 786432, 8, 65537, 786433, 8, 65537, 786434, 8, 65537, 786435, 8, 65537, 786436, 8, 65537, 786437, 8, 65537 )
+__meta__ = {
+"_editor_description_": ""
+}
+
+[node name="Red" type="TileMap" parent="Foreground"]
+modulate = Color( 0.8, 0, 0, 1 )
+z_index = 1
+tile_set = ExtResource( 4 )
+cell_size = Vector2( 16, 16 )
+cell_custom_transform = Transform2D( 16, 0, 0, 16, 0, 0 )
+collision_layer = 2
+collision_mask = 2
+format = 1
+tile_data = PoolIntArray( 655346, 8, 65537, 655347, 8, 65537, 655348, 8, 65537, 655349, 8, 65537, 655350, 8, 65537, 720882, 8, 65537, 720886, 8, 65537, 786418, 8, 65537, 786422, 8, 65537 )
+__meta__ = {
+"_editor_description_": ""
+}
+
+[node name="Green" type="TileMap" parent="Foreground"]
+modulate = Color( 0, 0.8, 0, 1 )
+z_index = 1
+tile_set = ExtResource( 4 )
+cell_size = Vector2( 16, 16 )
+cell_custom_transform = Transform2D( 16, 0, 0, 16, 0, 0 )
+collision_layer = 4
+collision_mask = 4
+format = 1
+tile_data = PoolIntArray( 1, 8, 65537, 65537, 8, 65537, 131073, 8, 65537, 196609, 8, 65537, 262145, 8, 65537 )
+__meta__ = {
+"_editor_description_": ""
+}
+
+[node name="Blue" type="TileMap" parent="Foreground"]
+modulate = Color( 0, 0, 0.8, 1 )
+z_index = 1
+tile_set = ExtResource( 4 )
+cell_size = Vector2( 16, 16 )
+cell_custom_transform = Transform2D( 16, 0, 0, 16, 0, 0 )
+collision_layer = 8
+collision_mask = 8
+format = 1
+tile_data = PoolIntArray( -1, 8, 65537, 65535, 8, 65537, 131071, 8, 65537, 196607, 8, 65537, 262143, 8, 65537, 327679, 8, 65537 )
+__meta__ = {
+"_editor_description_": ""
+}
+
+[node name="Keys" type="Node2D" parent="."]
+
+[node name="Key" parent="Keys" instance=ExtResource( 5 )]
+position = Vector2( -200, 40 )
+
+[node name="Key2" parent="Keys" instance=ExtResource( 5 )]
+position = Vector2( -120, 40 )
+
+[node name="Key3" parent="Keys" instance=ExtResource( 5 )]
+position = Vector2( -40, 40 )

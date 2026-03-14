@@ -134,4 +134,5 @@ __meta__ = {
 "_edit_use_anchors_": false,
 "_editor_description_": ""
 }
+
 [connection signal="switch_toggled" from="WallSwitchPair/Switch" to="." method="_on_Switch_switch_toggled"]
