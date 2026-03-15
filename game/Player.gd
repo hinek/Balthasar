@@ -18,6 +18,7 @@ onready var sfxJump = $SfxJump
 onready var sfxRun = $SfxRun
 onready var sfxGem = $SfxGem
 onready var sfxKey = $SfxKey
+onready var sfxPotionPickup = $SfxPotionPickup
 
 func _physics_process(delta):
 	if Input.is_action_just_pressed("ui_cancel"):
@@ -97,6 +98,7 @@ func try_collect_potion(modulate) -> bool:
 		return false
 	has_potion_modulate = modulate
 	update_items()
+	sfxPotionPickup.play()
 	return true
 
 func collect_key():
